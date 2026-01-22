@@ -266,19 +266,36 @@ const VideoModal = {
  */
 const IntroAnimation = {
     element: null,
+    orangeTriangle: null,
+    blackTriangle: null,
+    center: null,
+    glow: null,
 
     init() {
         this.element = document.querySelector('.intro-animation');
+        this.orangeTriangle = document.querySelector('.intro-orange');
+        this.blackTriangle = document.querySelector('.intro-black');
+        this.center = document.querySelector('.intro-center');
+        this.glow = document.querySelector('.intro-glow');
 
         if (this.element) {
-            // Hide intro after animation
+            // Wait 3 seconds then start split animation
             setTimeout(() => {
-                this.element.classList.add('fade-out');
+                this.startSplitting();
+
+                // After split animation completes (1s), hide intro
                 setTimeout(() => {
                     this.element.style.display = 'none';
                 }, 1000);
-            }, 2000);
+            }, 3000);
         }
+    },
+
+    startSplitting() {
+        if (this.orangeTriangle) this.orangeTriangle.classList.add('splitting');
+        if (this.blackTriangle) this.blackTriangle.classList.add('splitting');
+        if (this.center) this.center.classList.add('splitting');
+        if (this.glow) this.glow.classList.add('splitting');
     }
 };
 
