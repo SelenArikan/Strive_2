@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="STRIVE Mağaza - Sessiz basketbol topları ve ekipmanları. Premium kalite, uygun fiyat.">
+    <title>Mağaza - STRIVE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Video Modal -->
+    <div class="video-modal">
+        <div class="video-modal-content">
+            <button class="video-modal-close"><span class="material-symbols-outlined text-3xl">close</span></button>
+            <video controls>
+                <source src="assets/videos/YatayWeb1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" style="background: rgba(24,20,17,0.9);">
+        <div class="header-inner">
+            <div class="flex items-center gap-8">
+                <a href="index.html"><img src="assets/Logos/logo(beyaz).png" alt="Strive" class="logo"></a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="nav-link text-sm font-bold uppercase" data-i18n="nav.home">Anasayfa</a>
+                    <a href="about.html" class="nav-link text-sm font-bold uppercase"
+                        data-i18n="nav.about">Hakkımızda</a>
+                    <a href="shop.html" class="nav-link text-sm font-bold uppercase"
+                        style="color: var(--primary); border-bottom: 2px solid var(--primary);"
+                        data-i18n="nav.shop">Mağaza</a>
+                    <a href="https://wa.me/905547970558" target="_blank" class="nav-link text-sm font-bold uppercase"
+                        data-i18n="shop.contact">İletişim</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- Search -->
+                <div class="relative hidden lg:block">
+                    <button class="search-toggle p-2 rounded-full" style="background: #2a231d; color: #baab9c;">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                    <div class="search-dropdown">
+                        <div class="p-3 border-b border-white/10">
+                            <input type="text" class="search-input" placeholder="Ürün ara...">
+                        </div>
+                        <div class="search-results"></div>
+                        <div class="p-3">
+                            <a href="catalog.html" class="btn btn-primary w-full">Tüm Ürünleri Görüntüle</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lang-switcher hidden md:flex">
+                    <button class="lang-btn active" data-locale="tr">TR</button>
+                    <button class="lang-btn" data-locale="en">EN</button>
+                </div>
+                <a href="cart.html" class="cart-icon" style="background: #2a231d;">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <button class="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-panel">
+        <div class="mobile-menu-header">
+            <span class="text-lg font-bold">Menü</span>
+            <button class="mobile-menu-close"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <nav class="flex-1 py-6">
+            <a href="index.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">home</span><span>Anasayfa</span></a>
+            <a href="about.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">info</span><span>Hakkımızda</span></a>
+            <a href="shop.html" class="mobile-menu-link" style="color: var(--primary);"><span
+                    class="material-symbols-outlined">storefront</span><span>Mağaza</span></a>
+            <a href="cart.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">shopping_cart</span><span>Sepet</span></a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden" style="min-height: 60vh; background: #181411;">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40"
+                style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=2690&auto=format&fit=crop'); mix-blend-mode: overlay;">
+            </div>
+            <div class="absolute inset-0"
+                style="background: linear-gradient(to right, #181411 0%, rgba(24,20,17,0.8) 50%, transparent 100%);">
+            </div>
+            <div class="relative z-10 container flex flex-col lg:flex-row items-center justify-between py-20"
+                style="min-height: 60vh;">
+                <div class="lg:max-w-xl">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span
+                            style="display: inline-block; height: 1px; width: 2rem; background: var(--primary);"></span>
+                        <span class="text-primary text-sm font-bold uppercase" style="letter-spacing: 0.2em;"
+                            data-i18n="shop.newArrivals">Strive for success</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-black italic uppercase text-white mb-6"
+                        style="line-height: 1;">
+                        <span data-i18n="shop.unleashTitle1">Oyununu</span><br>
+                        <span class="text-gray-500" data-i18n="shop.unleashTitle2">Serbest Bırak</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-8" data-i18n="shop.heroDescription">Her yerde Sessizce oynamak
+                        için tasarlandı.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="catalog.html" class="btn btn-primary" style="padding: 1rem 2rem;">
+                            <span data-i18n="shop.shopCollection">Mağazayı Keşfet</span>
+                        </a>
+                        <button data-video-trigger class="btn btn-outline" style="padding: 1rem 2rem;">
+                            <span data-i18n="shop.watchFilm">Videoyu İzle</span>
+                            <span class="material-symbols-outlined ml-2">play_arrow</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="relative mt-12 lg:mt-0">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full animate-pulse"
+                        style="width: 400px; height: 400px; background: rgba(74,222,128,0.2); filter: blur(100px);">
+                    </div>
+                    <img src="assets/Gemini_Generated_Image_9mufdw9mufdw9muf.png" alt="Basketball"
+                        class="relative z-10 animate-float"
+                        style="max-width: 350px; filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5)); transform: rotate(12deg);">
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="sticky z-40 w-full border-b py-4"
+            style="top: 5rem; background: rgba(24,20,17,0.95); border-color: #393028; backdrop-filter: blur(12px);">
+            <div class="container flex items-center justify-between">
+                <div class="flex gap-3">
+                    <button class="filter-btn active px-4 py-2 rounded-full text-xs font-bold uppercase"
+                        data-filter="all" data-i18n="shop.all">Tümü</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase border border-white/10"
+                        data-filter="indoor" data-i18n="shop.indoor">İç Saha</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase border border-white/10"
+                        data-filter="outdoor" data-i18n="shop.outdoor">Dış Saha</button>
+                </div>
+                <div class="hidden md:flex items-center gap-2 pl-4 border-l" style="border-color: #393028;">
+                    <span class="text-xs font-medium text-gray-500 uppercase" data-i18n="shop.sortBy">Sırala:</span>
+                    <span class="text-sm font-medium text-white" data-i18n="catalog.featured">Öne Çıkanlar</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Carousel -->
+        <section class="py-24" style="background: #08100d;">
+            <div class="container">
+                <div class="flex justify-between items-center mb-12">
+                    <img src="assets/Logos/logo(beyaz).png" alt="Strive" style="height: 3rem;">
+                    <div class="flex gap-2">
+                        <button class="p-2 border border-white/10 rounded-full text-white hover:bg-white/10"><span
+                                class="material-symbols-outlined">chevron_left</span></button>
+                        <button class="p-2 border border-white/10 rounded-full text-white hover:bg-white/10"><span
+                                class="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+                <div id="product-grid" class="product-grid">
+                    <div class="p-8 text-center text-gray-500">
+                        <span class="material-symbols-outlined text-4xl animate-spin">progress_activity</span>
+                        <p class="mt-4">Yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="assets/Logos/logo(beyaz).png" alt="Strive" class="footer-logo">
+                    <p class="footer-description" data-i18n="footer.brandDescription">Modern sporcular için profesyonel
+                        seviye ekipman.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title" data-i18n="footer.shop">Mağaza</h4>
+                    <ul class="footer-links" id="footer-categories"></ul>
+                </div>
+                <div>
+                    <h4 class="footer-title" data-i18n="footer.company">Şirket</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="https://wa.me/905547970558" target="_blank">İletişim</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 Strive. Tüm hakları saklıdır.</p>
+                <div class="footer-legal">
+                    <a href="privacy-policy.html">Gizlilik Politikası</a>
+                    <a href="terms-of-service.html">Hizmet Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            const grid = document.getElementById('product-grid');
+            if (grid) {
+                await ProductCards.renderProductGrid(grid);
+                // Add video card
+                const videoCard = document.createElement('div');
+                videoCard.className = 'product-card';
+                videoCard.innerHTML = `
+                    <div class="product-image-container" style="padding: 0;">
+                        <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                            <source src="assets/videos/Tanıtım_Reels1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                `;
+                grid.appendChild(videoCard);
+            }
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.style.background = 'transparent';
+                        b.style.color = 'white';
+                    });
+                    this.classList.add('active');
+                    this.style.background = 'white';
+                    this.style.color = '#181411';
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .filter-btn.active {
+            background: white;
+            color: #181411;
+        }
+    </style>
+</body>
+
+</html>

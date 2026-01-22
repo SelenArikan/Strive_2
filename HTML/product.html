@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STRIVE Ürün Detayı - Sessiz basketbol topu">
+    <title>Ürün Detayı - STRIVE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .size-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 2px solid transparent;
+            background: var(--surface-dark);
+            font-weight: 600;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .size-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .size-btn.selected {
+            border-color: var(--primary);
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--primary);
+        }
+
+        .gallery-thumb {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.15s;
+            overflow: hidden;
+        }
+
+        .gallery-thumb:hover,
+        .gallery-thumb.active {
+            border-color: var(--primary);
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html"><img src="assets/Logos/logo(beyaz).png" alt="Strive" class="logo"></a>
+            <nav class="hidden md:flex items-center gap-12">
+                <a href="index.html" class="nav-link" data-i18n="nav.home">Anasayfa</a>
+                <a href="about.html" class="nav-link" data-i18n="nav.about">Hakkımızda</a>
+                <a href="shop.html" class="nav-link" data-i18n="nav.shop">Mağaza</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="lang-switcher hidden md:flex">
+                    <button class="lang-btn active" data-locale="tr">TR</button>
+                    <button class="lang-btn" data-locale="en">EN</button>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <button class="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-panel">
+        <div class="mobile-menu-header">
+            <span class="text-lg font-bold">Menü</span>
+            <button class="mobile-menu-close"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <nav class="flex-1 py-6">
+            <a href="index.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">home</span><span>Anasayfa</span></a>
+            <a href="shop.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">storefront</span><span>Mağaza</span></a>
+            <a href="about.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">info</span><span>Hakkımızda</span></a>
+            <a href="cart.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">shopping_cart</span><span>Sepet</span></a>
+        </nav>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="min-h-screen flex items-center justify-center">
+        <div class="text-center">
+            <span class="material-symbols-outlined text-5xl animate-spin text-primary">progress_activity</span>
+            <p class="mt-4 text-gray-400" data-i18n="product.loading">Yükleniyor...</p>
+        </div>
+    </div>
+
+    <!-- Not Found State -->
+    <div id="not-found-state" class="min-h-screen flex items-center justify-center" style="display: none;">
+        <div class="text-center">
+            <span class="material-symbols-outlined text-6xl text-gray-500 mb-4">error</span>
+            <h2 class="text-2xl font-bold mb-2" data-i18n="product.notFound">Ürün Bulunamadı</h2>
+            <p class="text-gray-400 mb-6" data-i18n="product.notFoundDesc">Aradığınız ürün mevcut değil.</p>
+            <a href="catalog.html" class="btn btn-primary" data-i18n="product.backToShop">Mağazaya Dön</a>
+        </div>
+    </div>
+
+    <!-- Product Content -->
+    <main id="product-content" class="min-h-screen pt-32 pb-16" style="display: none;">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="flex text-sm text-gray-500 mb-8">
+                <a href="index.html" class="hover:text-primary">Anasayfa</a>
+                <span class="mx-2">/</span>
+                <a href="catalog.html" class="hover:text-primary">Mağaza</a>
+                <span class="mx-2">/</span>
+                <span id="breadcrumb-name" class="font-medium text-white">Ürün</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Image Gallery -->
+                <div class="flex flex-col-reverse lg:flex-row gap-4">
+                    <div id="gallery-thumbnails" class="flex lg:flex-col gap-3"></div>
+                    <div class="flex-1 rounded-2xl overflow-hidden"
+                        style="background: var(--surface-dark); aspect-ratio: 1;">
+                        <img id="main-image" src="" alt="" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span id="product-badge" class="px-3 py-1 rounded-full text-xs font-bold"
+                            style="display: none;"></span>
+                        <div class="flex items-center gap-1 text-yellow-400 text-sm">
+                            <span class="material-symbols-outlined text-lg"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span id="product-rating">0</span>
+                        </div>
+                    </div>
+
+                    <h1 id="product-name" class="text-3xl md:text-4xl font-black mb-2">Ürün Adı</h1>
+                    <p id="product-category" class="text-gray-400 text-lg mb-6">Kategori</p>
+
+                    <div class="flex items-end gap-4 mb-8">
+                        <span id="product-price" class="text-4xl font-black text-white">0 ₺</span>
+                        <span id="product-original-price" class="text-xl text-gray-400 line-through"
+                            style="display: none;"></span>
+                        <span id="product-discount" class="px-2 py-1 rounded text-xs font-bold"
+                            style="background: #ef4444; display: none;"></span>
+                    </div>
+
+                    <!-- Sizes -->
+                    <div id="size-section" class="mb-8" style="display: none;">
+                        <label class="block text-sm font-bold uppercase mb-3" data-i18n="product.selectSize">Beden
+                            Seçin</label>
+                        <div id="size-buttons" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="mb-8">
+                        <label class="block text-sm font-bold uppercase mb-3" data-i18n="product.quantity">Adet</label>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center rounded-lg border border-white/10"
+                                style="background: var(--surface-dark);">
+                                <button id="qty-minus"
+                                    class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-primary">
+                                    <span class="material-symbols-outlined">remove</span>
+                                </button>
+                                <span id="qty-value" class="w-12 text-center font-semibold">1</span>
+                                <button id="qty-plus"
+                                    class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-primary">
+                                    <span class="material-symbols-outlined">add</span>
+                                </button>
+                            </div>
+                            <span id="stock-status" class="text-sm font-medium text-primary">
+                                <span class="material-symbols-outlined text-sm align-middle">check_circle</span>
+                                <span data-i18n="product.inStock">Stokta</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col gap-4 mb-8">
+                        <button id="add-to-cart-btn" class="btn btn-primary py-4 text-lg w-full gap-2">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                            <span data-i18n="common.addToCart">Sepete Ekle</span>
+                        </button>
+                        <button id="whatsapp-btn" class="btn btn-whatsapp py-4 text-lg w-full gap-2">
+                            <span data-i18n="product.buyWithWhatsApp">WhatsApp ile Satın Al</span>
+                            <span>💬</span>
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-gray-500 text-center" data-i18n="product.freeShipping">Ücretsiz kargo - 14
+                        gün iade garantisi</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="mt-16 border-b border-white/10">
+                <div class="flex gap-6">
+                    <button class="tab-btn active" data-tab="details" data-i18n="product.productDetails">Ürün
+                        Detayları</button>
+                    <button class="tab-btn" data-tab="shipping" data-i18n="product.shippingReturns">Kargo &
+                        İade</button>
+                    <button class="tab-btn" data-tab="reviews" data-i18n="product.customerReviews">Müşteri
+                        Yorumları</button>
+                </div>
+            </div>
+
+            <div class="py-8">
+                <div id="tab-details" class="tab-content active">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4" data-i18n="product.productDetails">Ürün Detayları</h3>
+                            <p id="product-description" class="text-gray-400" data-i18n="product.noDetails">Ürün
+                                detayları mevcut değil.</p>
+                        </div>
+                        <div>
+                            <div class="rounded-xl p-6 border border-white/5" style="background: var(--surface-dark);">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-gray-500"
+                                            data-i18n="product.availableSizes">Mevcut Bedenler</span>
+                                        <p id="info-sizes" class="font-semibold mt-1">-</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-gray-500"
+                                            data-i18n="product.courtType">Saha Tipi</span>
+                                        <p id="info-court" class="font-semibold mt-1">-</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-gray-500"
+                                            data-i18n="product.category">Kategori</span>
+                                        <p id="info-category" class="font-semibold mt-1">-</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-gray-500"
+                                            data-i18n="product.status">Durum</span>
+                                        <p id="info-stock" class="font-semibold mt-1 text-primary">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-shipping" class="tab-content">
+                    <p class="text-gray-400 max-w-2xl" data-i18n="product.shippingText">Hızlı kargo ile gönderim
+                        yapılmaktadır. Ürün kullanılmamış ve orijinal ambalajında olması kaydıyla 14 gün içinde iade
+                        kabul edilmektedir.</p>
+                </div>
+
+                <div id="tab-reviews" class="tab-content">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="text-5xl font-black text-primary">4.8</div>
+                        <div>
+                            <div class="flex text-yellow-400 text-lg mb-1">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            </div>
+                            <p class="text-sm text-gray-400" data-i18n="product.basedOnReviews">215 değerlendirmeye göre
+                            </p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-xl border border-white/5" style="background: var(--surface-dark);">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                                    style="background: var(--primary); color: black;">AK</div>
+                                <div>
+                                    <p class="font-bold">Ahmet K.</p>
+                                    <p class="text-xs text-gray-500"><span data-i18n="product.verifiedBuyer">Doğrulanmış
+                                            Alıcı</span> · <span data-i18n="product.reviews.time2d">2 gün önce</span>
+                                    </p>
+                                </div>
+                                <div class="ml-auto flex text-yellow-400 text-sm">
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                </div>
+                            </div>
+                            <p class="font-bold mb-1" data-i18n="product.reviews.r1t">Muhteşem kalite!</p>
+                            <p class="text-sm text-gray-400" data-i18n="product.reviews.r1d">Grip mükemmel, saha tozlu
+                                olduğunda bile kayma yok.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/translations.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        let product = null;
+        let selectedSize = null;
+        let quantity = 1;
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (!productId) {
+                showNotFound();
+                return;
+            }
+
+            // Fetch products and find the one with matching ID
+            const products = await ProductsAPI.getAll();
+            product = products.find(p => p.id == productId);
+
+            if (!product) {
+                showNotFound();
+                return;
+            }
+
+            renderProduct();
+            setupEventListeners();
+        });
+
+        function showNotFound() {
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('not-found-state').style.display = 'flex';
+        }
+
+        function renderProduct() {
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('product-content').style.display = 'block';
+
+            // Basic info
+            document.getElementById('breadcrumb-name').textContent = product.name;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-category').textContent = product.mainCategory || product.category;
+            document.getElementById('product-rating').textContent = product.rating || '4.5';
+            document.getElementById('product-price').textContent = product.price.toFixed(2) + ' ₺';
+            document.getElementById('product-description').textContent = product.description || Language.t('product.noDetails');
+
+            // Original price & discount
+            if (product.originalPrice && product.originalPrice > product.price) {
+                document.getElementById('product-original-price').textContent = product.originalPrice.toFixed(2) + ' ₺';
+                document.getElementById('product-original-price').style.display = 'inline';
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                document.getElementById('product-discount').textContent = `-${discount}%`;
+                document.getElementById('product-discount').style.display = 'inline';
+            }
+
+            // Badge
+            const isNew = product.createdAt && (new Date() - new Date(product.createdAt)) / (1000 * 60 * 60 * 24) <= 5;
+            if (isNew) {
+                const badge = document.getElementById('product-badge');
+                badge.textContent = 'NEW';
+                badge.style.background = '#22c55e';
+                badge.style.color = 'white';
+                badge.style.display = 'inline';
+            }
+
+            // Main image
+            document.getElementById('main-image').src = product.image;
+            document.getElementById('main-image').alt = product.name;
+
+            // Gallery thumbnails
+            const thumbsContainer = document.getElementById('gallery-thumbnails');
+            const media = product.media?.length ? product.media : [{ type: 'image', url: product.image }];
+            thumbsContainer.innerHTML = media.filter(m => m.type === 'image').map((m, i) => `
+                <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="setMainImage('${m.url}', this)">
+                    <img src="${m.url}" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            `).join('');
+
+            // Sizes
+            if (product.sizes?.length) {
+                document.getElementById('size-section').style.display = 'block';
+                document.getElementById('size-buttons').innerHTML = product.sizes.map(s => `
+                    <button class="size-btn" onclick="selectSize(${s}, this)">Size ${s}</button>
+                `).join('');
+                selectedSize = product.sizes[0];
+                document.querySelector('.size-btn').classList.add('selected');
+            }
+
+            // Info table
+            document.getElementById('info-sizes').textContent = product.sizes?.map(s => `Size ${s}`).join(', ') || '-';
+            document.getElementById('info-court').textContent = product.courtType || '-';
+            document.getElementById('info-category').textContent = product.category || '-';
+            document.getElementById('info-stock').textContent = product.inStock ? Language.t('product.inStock') : Language.t('product.outOfStock');
+            document.getElementById('info-stock').style.color = product.inStock ? 'var(--primary)' : '#ef4444';
+
+            // Stock status
+            if (!product.inStock) {
+                document.getElementById('stock-status').innerHTML = `
+                    <span class="material-symbols-outlined text-sm align-middle" style="color: #ef4444;">cancel</span>
+                    <span style="color: #ef4444;">${Language.t('product.outOfStock')}</span>
+                `;
+            }
+        }
+
+        function setupEventListeners() {
+            // Quantity
+            document.getElementById('qty-minus').addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity--;
+                    document.getElementById('qty-value').textContent = quantity;
+                }
+            });
+            document.getElementById('qty-plus').addEventListener('click', () => {
+                quantity++;
+                document.getElementById('qty-value').textContent = quantity;
+            });
+
+            // Add to cart
+            document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+                for (let i = 0; i < quantity; i++) {
+                    Cart.addItem({
+                        id: product.id,
+                        name: product.name,
+                        category: product.category,
+                        price: product.price,
+                        originalPrice: product.originalPrice,
+                        image: product.image,
+                        size: selectedSize
+                    });
+                }
+                const btn = document.getElementById('add-to-cart-btn');
+                btn.innerHTML = '<span class="material-symbols-outlined">check</span><span>' + Language.t('common.added') + '</span>';
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined">shopping_cart</span><span>' + Language.t('common.addToCart') + '</span>';
+                }, 1500);
+            });
+
+            // WhatsApp
+            document.getElementById('whatsapp-btn').addEventListener('click', () => {
+                const message = `Merhaba, bu ürünü satın almak istiyorum:\n\n*${product.name}*\nBeden: ${selectedSize || 'Standart'}\nAdet: ${quantity}\nFiyat: ${(product.price * quantity).toFixed(2)} ₺`;
+                window.open(`https://wa.me/905547970558?text=${encodeURIComponent(message)}`, '_blank');
+            });
+
+            // Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+                });
+            });
+        }
+
+        function setMainImage(url, thumb) {
+            document.getElementById('main-image').src = url;
+            document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        function selectSize(size, btn) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+    </script>
+</body>
+
+</html>

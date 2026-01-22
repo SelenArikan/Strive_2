@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="STRIVE Katalog - Tüm basketbol topları ve ekipmanları. Filtrele, karşılaştır, satın al.">
+    <title>Katalog - STRIVE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .catalog-sidebar {
+            width: 16rem;
+            flex-shrink: 0;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.25rem 0;
+        }
+
+        .filter-checkbox input {
+            display: none;
+        }
+
+        .filter-checkbox .checkmark {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #6b7280;
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .filter-checkbox input:checked+.checkmark {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .filter-checkbox input:checked+.checkmark span {
+            display: block;
+        }
+
+        .filter-checkbox .checkmark span {
+            display: none;
+            color: black;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 1024px) {
+            .catalog-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" style="background: rgba(248,250,252,0.9);">
+        <div class="header-inner" style="max-width: 1440px;">
+            <div class="flex items-center gap-8">
+                <a href="index.html"><img src="assets/Logos/logo(beyaz).png" alt="Strive" class="logo"></a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="nav-link text-sm" data-i18n="nav.home">Anasayfa</a>
+                    <a href="about.html" class="nav-link text-sm" data-i18n="nav.about">Hakkımızda</a>
+                    <a href="shop.html" class="nav-link text-sm font-bold" style="color: var(--primary);"
+                        data-i18n="nav.shop">Mağaza</a>
+                    <a href="https://wa.me/905547970558" target="_blank" class="nav-link text-sm"
+                        data-i18n="shop.contact">İletişim</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <label class="hidden lg:flex items-center h-10 max-w-64 px-4 rounded-full"
+                    style="background: var(--surface-dark); border: 1px solid var(--border-white-10);">
+                    <span class="material-symbols-outlined text-gray-400">search</span>
+                    <input type="text" id="search-input"
+                        class="bg-transparent border-none text-sm px-3 outline-none flex-1 text-white"
+                        data-i18n-placeholder="common.search" placeholder="Ürün ara...">
+                </label>
+                <div class="lang-switcher hidden lg:flex">
+                    <button class="lang-btn active" data-locale="tr">TR</button>
+                    <button class="lang-btn" data-locale="en">EN</button>
+                </div>
+                <a href="cart.html" class="cart-icon">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <button class="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay"></div>
+    <div class="mobile-panel">
+        <div class="mobile-menu-header">
+            <span class="text-lg font-bold">Menü</span>
+            <button class="mobile-menu-close"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <nav class="flex-1 py-6">
+            <a href="index.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">home</span><span>Anasayfa</span></a>
+            <a href="catalog.html" class="mobile-menu-link" style="color: var(--primary);"><span
+                    class="material-symbols-outlined">storefront</span><span>Mağaza</span></a>
+            <a href="about.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">info</span><span>Hakkımızda</span></a>
+            <a href="cart.html" class="mobile-menu-link"><span
+                    class="material-symbols-outlined">shopping_cart</span><span>Sepet</span></a>
+        </nav>
+    </div>
+
+    <main style="padding-top: 80px; padding-bottom: 3rem; min-height: 100vh;">
+        <div class="container" style="max-width: 1440px;">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4 py-6 border-b border-white/10">
+                <div>
+                    <nav class="flex text-sm text-gray-500 mb-2">
+                        <a href="index.html" class="hover:text-primary" data-i18n="nav.home">Anasayfa</a>
+                        <span class="mx-2">/</span>
+                        <span class="font-medium text-white" data-i18n="shop.shopAll">Tüm Ürünler</span>
+                    </nav>
+                    <h1 class="text-3xl md:text-4xl font-black" data-i18n="shop.basketballs">Basketbol Topları</h1>
+                    <p class="mt-2 text-gray-400" data-i18n="shop.premiumGear">İç saha ve dış saha için premium
+                        ekipmanlar</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium text-gray-500" data-i18n="catalog.sortBy">Sırala:</span>
+                    <select id="sort-select"
+                        class="bg-surface-dark border border-white/10 text-sm rounded-lg p-2.5 outline-none"
+                        style="width: 12rem;">
+                        <option value="featured" data-i18n="catalog.featured">Öne Çıkanlar</option>
+                        <option value="price-low" data-i18n="catalog.priceLowHigh">Fiyat: Düşükten Yüksek</option>
+                        <option value="price-high" data-i18n="catalog.priceHighLow">Fiyat: Yüksekten Düşük</option>
+                        <option value="newest" data-i18n="catalog.newestArrivals">En Yeniler</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex gap-8 mt-8">
+                <!-- Sidebar Filters -->
+                <aside class="catalog-sidebar">
+                    <!-- Court Type -->
+                    <div class="mb-8">
+                        <h3 class="text-sm font-bold uppercase mb-4" data-i18n="catalog.courtType">Saha Tipi</h3>
+                        <div class="space-y-3">
+                            <label class="filter-checkbox"><input type="checkbox" value="Indoor (Pro)"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Indoor (Pro)</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" value="Outdoor (Street)"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Outdoor (Street)</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" value="Hybrid / All-Surface"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Hybrid / All-Surface</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Size -->
+                    <div class="mb-8">
+                        <h3 class="text-sm font-bold uppercase mb-4" data-i18n="catalog.size">Beden</h3>
+                        <div class="space-y-3">
+                            <label class="filter-checkbox"><input type="checkbox" value="3"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Size 3 (Mini)</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" value="5"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Size 5 (Youth)</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" value="6"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Size 6 (Women's)</span></label>
+                            <label class="filter-checkbox"><input type="checkbox" value="7"><span
+                                    class="checkmark"><span class="material-symbols-outlined">check</span></span><span
+                                    class="text-sm text-gray-300">Size 7 (Men's)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Promo Video -->
+                    <div class="rounded-2xl overflow-hidden" style="aspect-ratio: 4/5;">
+                        <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                            <source src="assets/videos/Tanıtım_Reels2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="flex-1">
+                    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="p-8 text-center text-gray-500 col-span-3">
+                            <span class="material-symbols-outlined text-4xl animate-spin">progress_activity</span>
+                            <p class="mt-4">Yükleniyor...</p>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="pagination" class="flex justify-center mt-12 gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 Strive. Tüm hakları saklıdır.</p>
+                <div class="footer-legal">
+                    <a href="privacy-policy.html">Gizlilik Politikası</a>
+                    <a href="terms-of-service.html">Hizmet Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        let allProducts = [];
+        let currentPage = 1;
+        const itemsPerPage = 9;
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            allProducts = await ProductsAPI.getAll();
+
+            // Get URL params
+            const urlParams = new URLSearchParams(window.location.search);
+            const mainCategory = urlParams.get('mainCategory');
+            const category = urlParams.get('category');
+
+            renderProducts();
+
+            // Search
+            document.getElementById('search-input')?.addEventListener('input', (e) => {
+                currentPage = 1;
+                renderProducts();
+            });
+
+            // Sort
+            document.getElementById('sort-select')?.addEventListener('change', () => {
+                currentPage = 1;
+                renderProducts();
+            });
+
+            // Filters
+            document.querySelectorAll('.filter-checkbox input').forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    currentPage = 1;
+                    renderProducts();
+                });
+            });
+        });
+
+        function getFilteredProducts() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mainCategory = urlParams.get('mainCategory');
+            const searchQuery = document.getElementById('search-input')?.value.toLowerCase() || '';
+            const sortBy = document.getElementById('sort-select')?.value || 'featured';
+
+            const selectedCourtTypes = [...document.querySelectorAll('.filter-checkbox input[value*="Indoor"], .filter-checkbox input[value*="Outdoor"], .filter-checkbox input[value*="Hybrid"]')]
+                .filter(cb => cb.checked).map(cb => cb.value);
+            const selectedSizes = [...document.querySelectorAll('.filter-checkbox input')]
+                .filter(cb => cb.checked && !isNaN(cb.value)).map(cb => parseInt(cb.value));
+
+            let filtered = allProducts.filter(p => {
+                if (mainCategory && p.mainCategory !== mainCategory) return false;
+                if (searchQuery && !p.name.toLowerCase().includes(searchQuery) && !p.category.toLowerCase().includes(searchQuery)) return false;
+                if (selectedCourtTypes.length && !selectedCourtTypes.includes(p.courtType)) return false;
+                if (selectedSizes.length && !selectedSizes.some(s => p.sizes?.includes(s))) return false;
+                return true;
+            });
+
+            // Sort
+            switch (sortBy) {
+                case 'price-low': filtered.sort((a, b) => a.price - b.price); break;
+                case 'price-high': filtered.sort((a, b) => b.price - a.price); break;
+                case 'newest': filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); break;
+                default: filtered.sort((a, b) => b.rating - a.rating);
+            }
+            return filtered;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('catalog-grid');
+            const filtered = getFilteredProducts();
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const paginated = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+            if (paginated.length === 0) {
+                grid.innerHTML = '<div class="p-8 text-center text-gray-500 col-span-3">Ürün bulunamadı</div>';
+            } else {
+                grid.innerHTML = paginated.map(p => ProductCards.renderProductCard(p)).join('');
+                ProductCards.setupAddToCartButtons();
+            }
+
+            // Pagination
+            const pagination = document.getElementById('pagination');
+            if (totalPages > 1) {
+                pagination.innerHTML = `
+                    <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="p-2 border border-white/10 rounded-lg disabled:opacity-50">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    ${Array.from({ length: totalPages }, (_, i) => `
+                        <button onclick="changePage(${i + 1})" class="w-10 h-10 rounded-lg border ${currentPage === i + 1 ? 'bg-primary text-black border-primary font-bold' : 'border-white/10'}">${i + 1}</button>
+                    `).join('')}
+                    <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="p-2 border border-white/10 rounded-lg disabled:opacity-50">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                `;
+            } else {
+                pagination.innerHTML = '';
+            }
+        }
+
+        function changePage(page) {
+            const filtered = getFilteredProducts();
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+
+</html>
